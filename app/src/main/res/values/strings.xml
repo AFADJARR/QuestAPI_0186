@@ -8,5 +8,8 @@
     <string name="nama1">Namma SIswa</string>
     <string name="alamat1">Alamat SIswa</string>
     <string name="telpon1">Telpon SIswa</string>
-
+    <string name="required_field">required field</string>
+    <string name="btn_submit">Submit</string>
+    <string name="delete">Delete</string>
+    <string name="update">Update</string>
 </resources>
