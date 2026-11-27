@@ -1,5 +1,6 @@
 package com.example.p12.view
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -9,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.dimensionResource
@@ -18,6 +20,7 @@ import com.example.p12.R
 import com.example.p12.uiicontroller.route.DestinasiHome
 import com.example.p12.viewmodel.HomeViewModel
 import com.example.p12.viewmodel.PenyediaViewModel
+import com.example.p12.viewmodel.StatusUiSiswa
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -58,5 +61,28 @@ fun HomeScreen(
                 .padding(innerPadding)
                 .fillMaxSize()
         )
+    }
+}
+@Composable
+fun HomeBody(
+    statusUiSiswa: StatusUiSiswa,
+
+    retryAction: () -> Unit,
+    modifier: Modifier = Modifier
+){
+    Column (
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+    ){
+        when(statusUiSiswa){
+            is StatusUiSiswa.Loading -> LoadingScreen()
+            is StatusUiSiswa.Success -> DaftarSiswa(itemSiswa = statusUiSiswa.siswa,
+
+                )
+            is StatusUiSiswa.Error -> ErrorScreen(
+                retryAction,
+                modifier = modifier.fillMaxSize()
+            )
+        }
     }
 }
