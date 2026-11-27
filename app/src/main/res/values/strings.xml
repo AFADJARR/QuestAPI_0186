@@ -2,5 +2,8 @@
     <string name="app_name">P12</string>
     <string name="entry_siswa">Tambah Siswa</string>
     <string name="back">`">Back</string>
+    <string name="nama">Nama SIswa</string>
+    <string name="alamat">Alamat SIswa</string>
+    <string name="telpon">Telpon SIswa</string>
 
 </resources>
