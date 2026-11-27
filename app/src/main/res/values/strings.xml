@@ -5,5 +5,8 @@
     <string name="nama">Nama SIswa</string>
     <string name="alamat">Alamat SIswa</string>
     <string name="telpon">Telpon SIswa</string>
+    <string name="nama1">Namma SIswa</string>
+    <string name="alamat1">Alamat SIswa</string>
+    <string name="telpon1">Telpon SIswa</string>
 
 </resources>
