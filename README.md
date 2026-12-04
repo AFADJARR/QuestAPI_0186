@@ -1,3 +1,14 @@
-<img width="463" height="983" alt="image" src="https://github.com/user-attachments/assets/32b227a3-0000-4701-b032-f57ba0e21a93" />
+<img width="473" height="1016" alt="image" src="https://github.com/user-attachments/assets/b22d90fc-e12a-4cca-ad31-f9ea1d08c412" />
 
-<img width="470" height="982" alt="image" src="https://github.com/user-attachments/assets/ee677bed-bfac-4333-9ecb-f9a3b628786a" />
+
+Tampilan Detail
+<img width="474" height="982" alt="image" src="https://github.com/user-attachments/assets/bb31ead2-dab1-4ee6-9d3b-dbc64172db6a" />
+
+Peringatan Delete
+<img width="475" height="1006" alt="image" src="https://github.com/user-attachments/assets/bc3f8c30-d851-40b3-b5ee-e0632c124d55" />
+
+Tampilan Edit
+<img width="459" height="985" alt="image" src="https://github.com/user-attachments/assets/4bee3644-044a-4864-adda-fa0516178eda" />
+
+Edit Dtat
+<img width="501" height="1026" alt="image" src="https://github.com/user-attachments/assets/66f2d172-b706-4b76-bd70-0fc2ff24694e" />
