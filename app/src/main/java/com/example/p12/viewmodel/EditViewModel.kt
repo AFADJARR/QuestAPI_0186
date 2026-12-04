@@ -9,6 +9,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.p12.repositori.RepositoryDataSiswa
 import com.example.p12.uiicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
+import retrofit2.Response
 
 class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
@@ -30,6 +31,19 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
+    suspend fun editSatuSiswa() {
+        if (validasiInput(uiStateSiswa.detailSiswa)) {
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                dataSiswa = uiStateSiswa.detailSiswa.toDataSiswa()
+            )
+            if (call.isSuccessful) {
+                println("Update Sukses : ${call.message()}")
+            } else {
+                println("Update Error : ${call.errorBody()}")
+            }
         }
     }
 }
