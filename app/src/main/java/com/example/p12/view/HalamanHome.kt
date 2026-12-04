@@ -1,6 +1,7 @@
 package com.example.p12.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
@@ -45,12 +47,12 @@ import com.example.p12.viewmodel.StatusUiSiswa
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
-
+    onSiswaClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel (factory = PenyediaViewModel.Factory)
+    viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    Scaffold (
+    Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             SiswaTopAppBar(
@@ -60,43 +62,49 @@ fun HomeScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton (
+            FloatingActionButton(
                 onClick = navigateToItemEntry,
                 shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
+                modifier = Modifier.padding(
+                    dimensionResource(id = R.dimen.padding_large)
+                )
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
                     contentDescription = stringResource(R.string.entry_siswa)
                 )
             }
-        },
+        }
     ) { innerPadding ->
         HomeBody(
-            statusUiSiswa = viewModel.listSiswa,
+            statusUISiswa = viewModel.listSiswa,
             retryAction = viewModel::loadSiswa,
+            onSiswaClick = onSiswaClick,
             modifier = modifier
                 .padding(innerPadding)
                 .fillMaxSize()
         )
     }
 }
+
 @Composable
 fun HomeBody(
-    statusUiSiswa: StatusUiSiswa,
-
+    statusUISiswa: StatusUiSiswa,
     retryAction: () -> Unit,
+    onSiswaClick: (Int) -> Unit,
     modifier: Modifier = Modifier
-){
-    Column (
+) {
+    Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
-    ){
-        when(statusUiSiswa){
+    ) {
+        when (statusUISiswa) {
             is StatusUiSiswa.Loading -> LoadingScreen()
-            is StatusUiSiswa.Success -> DaftarSiswa(itemSiswa = statusUiSiswa.siswa,
-
-                )
+            // edit 2.5 : tambahkan event onSiswaClick
+            is StatusUiSiswa.Success -> DaftarSiswa(
+                itemSiswa = statusUISiswa.siswa,
+                onSiswaClick = onSiswaClick,
+            )
             is StatusUiSiswa.Error -> ErrorScreen(
                 retryAction,
                 modifier = modifier.fillMaxSize()
@@ -107,11 +115,7 @@ fun HomeBody(
 
 @Composable
 fun LoadingScreen(modifier: Modifier = Modifier) {
-    Image(
-        modifier = modifier.size(200.dp),
-        painter = painterResource(R.drawable.loading),
-        contentDescription = stringResource(R.string.loading)
-    )
+    CircularProgressIndicator(modifier = modifier.size(64.dp))
 }
 
 @Composable
@@ -121,28 +125,31 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = stringResource(R.string.gagal), modifier = Modifier.padding(16.dp))
-        Button (onClick = retryAction) {
+        Text(
+            text = stringResource(R.string.gagal),
+            modifier = Modifier.padding(16.dp)
+        )
+        Button(onClick = retryAction) {
             Text(stringResource(R.string.retry))
         }
     }
 }
 
-
 @Composable
 fun DaftarSiswa(
-    itemSiswa : List<DataSiswa>,
-
-    modifier: Modifier=Modifier
-){
-    LazyColumn (modifier = Modifier){
-        items(items = itemSiswa, key = {it.id}){
-                person ->
+    itemSiswa: List<DataSiswa>,
+    onSiswaClick: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(modifier = Modifier) {
+        items(items = itemSiswa, key = { it.id }) { person ->
             ItemSiswa(
                 siswa = person,
                 modifier = Modifier
-                    .padding(dimensionResource(id = R.dimen.padding_small))
-
+                    .padding(
+                        dimensionResource(id = R.dimen.padding_small)
+                    )
+                    .clickable { onSiswaClick(person.id) }
             )
         }
     }
@@ -153,16 +160,19 @@ fun ItemSiswa(
     siswa: DataSiswa,
     modifier: Modifier = Modifier
 ) {
-    Card (
+    Card(
         modifier = modifier,
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
-            modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(
-                id = R.dimen.padding_small))
+            modifier = Modifier.padding(
+                dimensionResource(id = R.dimen.padding_large)
+            ),
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(id = R.dimen.padding_small)
+            )
         ) {
-            Row (
+            Row(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
