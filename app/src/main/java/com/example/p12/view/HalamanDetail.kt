@@ -38,6 +38,7 @@ import com.example.p12.modeldata.DataSiswa
 import com.example.p12.uiicontroller.route.DestinasiDetail
 import com.example.p12.viewmodel.DetailViewModel
 import com.example.p12.viewmodel.PenyediaViewModel
+import com.example.p12.viewmodel.StatusUIDetail
 import kotlinx.coroutines.launch
 
 
@@ -48,7 +49,7 @@ fun DetailSiswaScreen(
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
-){
+) {
     Scaffold(
         topBar = {
             SiswaTopAppBar(
@@ -76,8 +77,8 @@ fun DetailSiswaScreen(
                 )
             }
         },
-        modifier= modifier
-    ){ innerPadding ->
+        modifier = modifier
+    ) { innerPadding ->
         val coroutineScope = rememberCoroutineScope()
         BodyDetailDataSiswa(
             statusUIDetail = viewModel.statusUIDetail,
@@ -95,11 +96,11 @@ fun DetailSiswaScreen(
 }
 
 @Composable
-private fun  BodyDetailDataSiswa(
+private fun BodyDetailDataSiswa(
     statusUIDetail: StatusUIDetail,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier
-){
+) {
     Column(
         modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
@@ -193,8 +194,6 @@ private fun BarisDetailData(
         Text(text = itemDetail, fontWeight = FontWeight.Bold)
     }
 }
-
-
 @Composable
 private fun DeleteConfirmationDialog(
     onDeleteConfirm: () -> Unit,
