@@ -21,4 +21,10 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
                 .toUIStateSiswa(isEntryValid = true)
         }
     }
+    fun updateUIState(detailSiswa: DetailSiswa) {
+        uiStateSiswa =
+            UIStateSiswa(
+                detailSiswa = detailSiswa,
+                isEntryValid = validasiInput(uiState = detailSiswa))
+    }
 }
