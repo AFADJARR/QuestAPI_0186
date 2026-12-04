@@ -1,6 +1,7 @@
 package com.example.p12.viewmodel
 
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -14,6 +15,9 @@ object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer { HomeViewModel(aplikasiDataSiswa().container.repositoryDataSiswa) }
         initializer { EntryViewModel(aplikasiDataSiswa().container.repositoryDataSiswa) }
-
+        initializer {DetailViewModel(this.createSavedStateHandle(),
+            aplikasiDataSiswa().container.repositoryDataSiswa)}
+        initializer { EditViewModel(this.createSavedStateHandle(),
+            aplikasiDataSiswa().container.repositoryDataSiswa)}
     }
 }
