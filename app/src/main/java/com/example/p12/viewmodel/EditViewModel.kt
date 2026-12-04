@@ -27,4 +27,9 @@ class EditViewModel(savedStateHandle: SavedStateHandle, private val repositoryDa
                 detailSiswa = detailSiswa,
                 isEntryValid = validasiInput(uiState = detailSiswa))
     }
+    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
+        return with(uiState) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
 }
